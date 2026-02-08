@@ -364,33 +364,5 @@ The experimentation phase revealed important insights about preprocessing choice
 
 Overall, this assignment demonstrated that computational methods can complement traditional literary analysis by processing large amounts of text and revealing patterns that might not be obvious from reading individual books. While these methods don't replace human interpretation, they provide a quantitative foundation for understanding literary genres and can scale to analyze hundreds or thousands of books that would be impractical to read manually.
 
----
 
-## Appendix
 
-### A. Code Repository
-Full code and documentation available at:  
-https://github.com/Chaima-Zaghouani/NLP-Homework-01-Corpus-Analysis
-
-### B. Results Files
-All analysis outputs in the `Results/` folder:
-- `dataset_statistics.csv` - Corpus size and word count statistics by genre
-- `llr_top_words_by_genre.csv` - Top 10 distinctive words per genre with LLR scores
-- `topic_modeling_results.csv` - All 10 discovered topics with top words and probabilities
-- `genre_topic_distribution.csv` - Average topic distribution for each genre
-
-### C. Software and Libraries Used
-- **Python 3.x** - Programming language
-- **NLTK 3.8+** - Tokenization, stopword removal, lemmatization
-- **scikit-learn 1.3+** - Bag-of-words vectorization, LDA topic modeling
-- **Pandas 2.0+** - Data manipulation and analysis
-- **Matplotlib 3.7+** - Data visualization
-- **NumPy 1.24+** - Numerical computing
-- **SciPy 1.10+** - Sparse matrix operations for efficient storage
-- **Requests 2.31+** - Downloading books from Project Gutenberg
-- **tqdm** - Progress bars during preprocessing
-
-### D. Data Sources
-- **Project Gutenberg** (https://www.gutenberg.org/) - All 15 books are in the public domain
-- Downloaded February 8, 2026
-- Books published before 1928 (public domain in USA)
