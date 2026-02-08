@@ -1,0 +1,4 @@
+genre,num_documents,word_count_mean,word_count_std,word_count_min,word_count_max
+Mystery,235,1540.31,6865.58,377,104508
+Romance,221,2550.52,1095.14,141,6986
+Science_Fiction_Fantasy,115,2678.6,6152.72,81,60076
