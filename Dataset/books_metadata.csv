@@ -1,0 +1,16 @@
+genre,book_id,title,author
+   Romance,1342,Pride and Prejudice,Jane Austen
+   Romance,158,Emma,Jane Austen
+   Romance,161,Sense and Sensibility,Jane Austen
+   Romance,105,Persuasion,Jane Austen
+   Romance,121,Northanger Abbey,Jane Austen
+   Science_Fiction_Fantasy,35,The Time Machine,H.G. Wells
+   Science_Fiction_Fantasy,36,The War of the Worlds,H.G. Wells
+   Science_Fiction_Fantasy,5230,The Island of Doctor Moreau,H.G. Wells
+   Science_Fiction_Fantasy,164,Twenty Thousand Leagues Under the Sea,Jules Verne
+   Science_Fiction_Fantasy,103,Around the World in 80 Days,Jules Verne
+   Mystery,1661,The Adventures of Sherlock Holmes,Arthur Conan Doyle
+   Mystery,2097,The Hound of the Baskervilles,Arthur Conan Doyle
+   Mystery,244,A Study in Scarlet,Arthur Conan Doyle
+   Mystery,108,The Sign of the Four,Arthur Conan Doyle
+   Mystery,2852,The Valley of Fear,Arthur Conan Doyle
