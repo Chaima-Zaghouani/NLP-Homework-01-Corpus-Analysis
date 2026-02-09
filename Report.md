@@ -135,7 +135,7 @@ This compares the probability of a word appearing in one genre (c) versus all ot
 
 **With add-one smoothing:**
 ```
-P(w|c) = (count(w, c) + 1) / (total_words_in_c + 5000)
+P(w|c) = (count(w, c) + 1) / (total_words_in_c + |V|)
 ```
 
 The "+1" in the numerator and "+5000" in the denominator (vocabulary size) prevents zero probabilities for words that don't appear in a genre.
