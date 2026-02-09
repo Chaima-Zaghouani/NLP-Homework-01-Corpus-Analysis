@@ -30,7 +30,6 @@ NLP-Homework-01-Corpus-Analysis/
 │
 ├── README.md                          # This file
 ├── Report.md                          # Detailed analysis report
-├── Report.pdf                         # Final report (PDF version)
 │
 ├── Code/                             
 │   ├── README.md                      # Implementation documentation
@@ -74,7 +73,7 @@ pip install -r Code/requirements.txt
 ### 3. View Results
 - Check the `Results/` folder for CSV outputs and analysis
 - View figures in `Results/figures/`
-- Read `Report.pdf` for complete analysis and findings
+- Read `Report.md` for complete analysis and findings
 
 ---
 
@@ -154,7 +153,7 @@ The LDA model successfully discovered topics that align with individual books, n
 
 ## 📄 Report
 
-The complete analysis report is available as `Report.pdf` (converted from `Report.md`).
+The complete analysis report is available in `Report.md`.
 
 **Report includes:**
 1. **Dataset Description** - Why I chose these books, data collection process, document splitting strategy
