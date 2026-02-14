@@ -59,7 +59,7 @@ These filters were really important. Without them, the vocabulary was full of ju
 
 I calculated how distinctive each word is to each genre using the formula from the homework:
 
-**LLR(w, c) = log(P(w|c)) - log(P(w|¬c))**
+**LLR(w, c) = log(P(w|c)) - log(P(w|not_c))**
 
 This tells you how much more likely a word is to appear in one genre versus the others.
 
