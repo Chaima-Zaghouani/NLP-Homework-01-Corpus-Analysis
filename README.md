@@ -1,12 +1,11 @@
 # NLP Homework 1: Corpus Analysis
 
 **Course:** Natural Language Processing  
-**Semester:** Winter 2026  
-
+**Semester:** Winter 2026
 
 ---
 
-## 📚 Project Overview
+## Project Overview
 
 This project analyzes classic literature from Project Gutenberg to discover linguistic patterns that distinguish three genres: Romance, Science Fiction/Fantasy, and Mystery. Using bag-of-words analysis, Naïve Bayes, and topic modeling, I found clear vocabulary signatures for each genre and discovered that the same author's different books have distinct computational fingerprints.
 
@@ -23,7 +22,7 @@ This project analyzes classic literature from Project Gutenberg to discover ling
 
 ---
 
-## 📁 Repository Structure
+## Repository Structure
 
 ```
 NLP-Homework-01-Corpus-Analysis/
@@ -33,7 +32,6 @@ NLP-Homework-01-Corpus-Analysis/
 │
 ├── Code/                             
 │   ├── README.md                      # Implementation documentation
-│   ├── requirements.txt               # Python dependencies
 │   └── HW1_Corpus_Analysis.ipynb      # Main analysis notebook
 │
 ├── Dataset/
@@ -53,16 +51,12 @@ NLP-Homework-01-Corpus-Analysis/
 
 ---
 
-## 🚀 Quick Start
+## Quick Start
 
-### 1. Install Dependencies
-```bash
-pip install -r Code/requirements.txt
-```
-
-### 2. Run the Analysis
-- Open `Code/HW1_Corpus_Analysis.ipynb` in Google Colab or Jupyter Notebook
-- Run all cells sequentially (takes ~10-15 minutes)
+### 1. Run the Analysis
+- Open `Code/HW1_Corpus_Analysis.ipynb` in Google Colab
+- The notebook installs all dependencies at the top with `!pip install`
+- Run all cells sequentially (takes about 10-15 minutes)
 - The notebook will:
   - Download 15 books from Project Gutenberg
   - Preprocess 571 chapters into bag-of-words format
@@ -70,14 +64,13 @@ pip install -r Code/requirements.txt
   - Train LDA topic model with k=10 topics
   - Export results to CSV files
 
-### 3. View Results
-- Check the `Results/` folder for CSV outputs and analysis
-- View figures in `Results/figures/`
+### 2. View Results
+- Check the `Results/` folder for CSV outputs and visualizations
 - Read `Report.md` for complete analysis and findings
 
 ---
 
-## 📊 Dataset
+## Dataset
 
 - **Source:** Project Gutenberg (public domain books)
 - **Total Books:** 15 (5 per genre)
@@ -86,35 +79,37 @@ pip install -r Code/requirements.txt
   - Science Fiction/Fantasy: 115 documents (avg 2,679 words)
   - Mystery: 235 documents (avg 1,540 words)
 
-See `Dataset/README.md` for complete book list and details.
+See `Dataset/README.md` for the complete book list and details.
 
 ---
 
-## 🛠️ Technologies Used
+## Technologies Used
 
-- **Python 3.x** - Programming language
+- **Python 3.x**
 - **NLTK** - Tokenization, stopword removal, lemmatization
 - **scikit-learn** - Bag-of-words vectorization and LDA topic modeling
-- **Pandas** - Data manipulation and analysis
-- **Matplotlib** - Data visualization
-- **NumPy** - Numerical computing
-- **SciPy** - Sparse matrix operations for efficient storage
+- **Pandas** - Data manipulation
+- **Matplotlib** - Visualizations
+- **NumPy** - Numerical operations
+- **SciPy** - Sparse matrix operations
+
+All dependencies are installed directly in the notebook with `!pip install`.
 
 ---
 
-## 📈 Key Findings
+## Key Findings
 
 ### Distinctive Words (Naïve Bayes Log-Likelihood Ratios)
 
-Character names dominate all three genres - revealing the character-driven nature of classic literature:
+Character names dominate all three genres - I was surprised by this, but it makes sense for character-driven classic literature:
 
 **Mystery:** holmes (8.33), sherlock (6.56), watson (6.28)
-- Sherlock Holmes stories are tightly focused on recurring characters
-- Detective and investigation vocabulary present but secondary to names
+- Sherlock Holmes stories focus heavily on recurring characters
+- Detective vocabulary is there but secondary to character names
 
 **Romance:** emma (6.83), elinor (6.64), marianne (6.44), darcy (6.17)
-- Each distinctive name corresponds to a different Jane Austen novel
-- Character relationships are central to these narratives
+- Each name corresponds to a different Jane Austen novel
+- Shows how character relationships drive these narratives
 
 **Science Fiction/Fantasy:** fogg (7.49), passepartout (7.06), nemo (7.00)
 - Mix of character names and adventure vocabulary (submarine, captain, sea)
@@ -122,48 +117,48 @@ Character names dominate all three genres - revealing the character-driven natur
 
 ### Topic Modeling (LDA with k=10 topics)
 
-The LDA model successfully discovered topics that align with individual books, not just genres:
+The LDA model did a really good job discovering topics that align with individual books, not just genres:
 
-**Book-specific topics identified:**
+**Book-specific topics I identified:**
 - Pride & Prejudice (elizabeth, darcy, bennet)
 - Emma (emma, elton, weston)
 - Sense & Sensibility (elinor, marianne)
 - Sherlock Holmes (holmes, watson, sir)
 - Jules Verne sea adventures (nemo, fogg, captain, sea)
-- The Invisible Man - split into mystery and sci-fi topics!
+- The Invisible Man - split into both mystery and sci-fi topics!
 
 **Genre clustering:**
-- Mystery: 93.5% dominated by Sherlock Holmes topic (extremely clean)
+- Mystery: 93.5% dominated by Sherlock Holmes topic (super clean clustering)
 - Romance: 50% Sense & Sensibility + 35% Female Characters
-- Sci-Fi: 67% Sea Adventure (3 of 5 books are Jules Verne sea stories)
+- Sci-Fi: 67% Sea Adventure (makes sense - 3 of 5 books are Jules Verne sea stories)
 
 ### Experimental Results
 
 **Lemmatization:** Minimal impact on this corpus
-- Character names (most distinctive features) don't benefit from lemmatization
+- Character names (the most distinctive features) don't benefit from lemmatization
 - Not worth the extra processing time
 
-**Binary vs Count BOW:** Count-based produced more interpretable results
+**Binary vs Count BOW:** Count-based gave more interpretable results
 - Binary emphasized vocabulary diversity over importance
-- Count-based better captured central characters mentioned repeatedly
+- Count-based better captured central characters who get mentioned repeatedly
 
-**Critical finding:** Stopword removal was the single most important preprocessing step - without it, topics were dominated by "the", "and", "was"
+**Critical finding:** Stopword removal was the single most important preprocessing step. Without it, topics were dominated by "the", "and", "was" and were completely useless.
 
 ---
 
-## 📄 Report
+## Report
 
-The complete analysis report is available in `Report.md`.
+The complete analysis report is in `Report.md`.
 
 **Report includes:**
-1. **Dataset Description** - Why I chose these books, data collection process, document splitting strategy
-2. **Methodology** - Detailed preprocessing decisions, formulas used, parameter choices
+1. **Dataset Description** - Why I chose these books, data collection, document splitting
+2. **Methodology** - Preprocessing decisions, formulas, parameter choices
 3. **Results & Analysis** - Tables and visualizations with interpretations
-4. **Discussion** - Literary insights discovered and personal lessons learned
+4. **Discussion** - Insights discovered and personal lessons learned
 
 ---
 
-## 📝 Assignment Requirements
+## Assignment Requirements
 
 This project fulfills all requirements for NLP Homework 1:
 
@@ -175,36 +170,15 @@ This project fulfills all requirements for NLP Homework 1:
 
 ---
 
-## 🎓 What I Learned
-
-**Technical insights:**
-- Stopword removal is critical for topic modeling quality
-- Manual inspection often beats automatic metrics (k=8 had best perplexity but k=10 was more interpretable)
-- Not all preprocessing steps matter equally - lemmatization had minimal impact on this corpus
-
-**About the data:**
-- Classic literature is extremely character-driven - names dominate genre signatures
-- LDA can distinguish individual books within the same genre and author
-- The Invisible Man bridges mystery and science fiction genres
-
-**Challenges:**
-- Inconsistent chapter formatting across books required fallback splitting logic
-- Some "chapters" ended up being entire books (outliers in word counts)
-- Subjective topic labeling - different people might label topics differently
-
----
-
-## 📧 Contact
+## Contact
 
 **Chaima Zaghouani**  
 Email: chaimaza@umich.edu  
 GitHub: [@Chaima-Zaghouani](https://github.com/Chaima-Zaghouani)
 
-Project Repository: https://github.com/Chaima-Zaghouani/NLP-Homework-01-Corpus-Analysis
-
 ---
 
-## 📜 License & Copyright
+## License & Copyright
 
 This project is for educational purposes as part of the NLP course at UM-Flint, Winter 2026.
 
