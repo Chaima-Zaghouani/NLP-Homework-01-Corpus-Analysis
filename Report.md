@@ -3,21 +3,21 @@
 **Student Name:** Chaima Zaghouani  
 **Course:** Natural Language Processing  
 **Semester:** Winter 2026  
-**Date:** February 8, 2026
+
 
 ---
 
 ## 1. Dataset
 
-### 1.1 Dataset Selection and Rationale
+### 1.1 Dataset Selection and Why I Picked These Books
 
-For this corpus analysis project, I chose to analyze classic literature from **Project Gutenberg**, focusing on three distinct genres: **Romance**, **Science Fiction/Fantasy**, and **Mystery**. I selected this dataset because these three genres represent fundamentally different narrative styles and thematic elements that should be distinguishable through computational analysis. Romance novels, particularly Jane Austen's works, focus heavily on character relationships and social dynamics. Science fiction and fantasy literature emphasizes adventure, exploration, and encounters with the unknown. Mystery stories center on investigation, logic, and puzzle-solving.
+For this project, I picked classic literature from Project Gutenberg and focused on three genres: **Romance**, **Science Fiction/Fantasy**, and **Mystery**. I chose these because they seemed like they'd have really different writing styles and vocabulary that would be easy to tell apart. Romance novels (especially Jane Austen) focus heavily on character relationships and social dynamics. Science fiction emphasizes adventure and exploration. Mystery stories center on investigation and puzzle-solving.
 
-I was also interested in this dataset because all the books are classics that I've heard about but haven't necessarily read in detail. Using NLP techniques gave me a unique way to "read" these books at scale and discover patterns that might not be obvious from just reading one or two of them. Plus, all the texts are freely available in the public domain, making data collection straightforward and legal.
+I was also interested in this dataset because these are all classics I've heard about but haven't really read in detail. Using NLP techniques gave me a unique way to "read" these books at scale and discover patterns I wouldn't notice from just reading one or two of them. Plus, all the texts are free and legal to use from Project Gutenberg, which made data collection straightforward.
 
-### 1.2 Data Collection Process
+### 1.2 How I Collected the Data
 
-I collected **15 books** from Project Gutenberg's public domain collection, choosing 5 books per genre:
+I downloaded **15 books** from Project Gutenberg's collection, choosing 5 books per genre:
 
 **Romance (Jane Austen novels):**
 - Pride and Prejudice (ID: 1342)
@@ -40,24 +40,24 @@ I collected **15 books** from Project Gutenberg's public domain collection, choo
 - The Sign of the Four (ID: 108)
 - The Valley of Fear (ID: 2852)
 
-**Collection method:** I wrote Python code to download books programmatically using the `requests` library. To be respectful to Project Gutenberg's servers, I added a 1-second delay between each download. All 15 books downloaded successfully.
+**Collection method:** I wrote Python code to download books automatically using the `requests` library. To be respectful to Project Gutenberg's servers, I added a 1-second delay between each download. All 15 books downloaded successfully on the first try, which was nice.
 
-### 1.3 Document Splitting Strategy
+### 1.3 Splitting Books into Documents
 
-Each book was split into **chapters**, with each chapter treated as a separate document. This gave me a total of **571 documents** across the entire corpus.
+Each book was split into **chapters**, with each chapter treated as a separate document. This gave me a total of **571 documents** across the whole corpus.
 
-**Splitting process:**
-1. First, I cleaned each book by removing Project Gutenberg's standard header and footer (the licensing information and metadata)
+**How the splitting worked:**
+1. First, I cleaned each book by removing Project Gutenberg's standard header and footer (all the licensing info and metadata)
 2. I used regex patterns to find chapter markers like "CHAPTER I", "CHAPTER 1", "Chapter II", etc.
-3. For books without clear chapter markers, I split the text into chunks of approximately 3000 characters
-4. I filtered out any segments shorter than 500 characters to avoid fragments
+3. For books without clear chapter markers, I split the text into chunks of about 3000 characters
+4. I filtered out any segments shorter than 500 characters to avoid tiny fragments
 5. Each chapter became one "document" in my corpus
 
-The splitting worked well for most books. Jane Austen's novels split nicely into 20-60 chapters each. Some of the Sherlock Holmes stories were trickier - "The Adventures of Sherlock Holmes" is actually a collection of short stories, so it got split into many small documents. This explains why the Mystery genre ended up with more total documents than the others.
+The splitting worked pretty well for most books. Jane Austen's novels split nicely into 20-60 chapters each. Some of the Sherlock Holmes stories were trickier though - "The Adventures of Sherlock Holmes" is actually a collection of short stories, so it got split into many small documents. This is why Mystery ended up with more total documents than the other genres.
 
 ### 1.4 Dataset Statistics
 
-**Table 1: Dataset Size by Genre**
+Here's how the documents broke down by genre:
 
 | Genre | Number of Documents | Avg Words per Document | Std Dev | Min Words | Max Words |
 |-------|---------------------|------------------------|---------|-----------|-----------|
@@ -68,10 +68,9 @@ The splitting worked well for most books. Jane Austen's novels split nicely into
 
 **Figures: See uploaded images (documents_and_words_by_genre.png)**
 
-**Key observations:**
-Looking at the statistics, Mystery has the most documents (235) but the shortest average document length (1540 words). This makes sense because many of the Sherlock Holmes stories are short tales. Romance novels have fewer documents (221) but longer average chapter lengths (2551 words), which fits with Jane Austen's writing style of detailed, character-driven chapters. Science Fiction/Fantasy is somewhere in the middle with 115 documents averaging 2679 words.
+Looking at these numbers, Mystery has the most documents (235) but the shortest average length (1540 words). This makes sense because many Sherlock Holmes stories are short tales. Romance novels have fewer documents (221) but longer chapters (2551 words on average), which fits with Jane Austen's style of detailed, character-driven chapters. Science Fiction/Fantasy is somewhere in the middle with 115 documents averaging 2679 words.
 
-The massive standard deviations and max values are a bit concerning - there are some extremely long "chapters" in the dataset. Looking into this, I found that a few books didn't split properly using chapter markers, so they got combined into one huge document. This is a limitation of my splitting algorithm, but it shouldn't affect the overall analysis too much since these outliers are rare.
+The massive standard deviations and max values are honestly a bit concerning - there are some extremely long "chapters" in the dataset. Looking into this, I found that a few books didn't split properly using chapter markers, so they got combined into one huge document. This is a limitation of my splitting algorithm, but it shouldn't mess up the overall analysis too much since these outliers are rare.
 
 ---
 
@@ -79,7 +78,7 @@ The massive standard deviations and max values are a bit concerning - there are 
 
 ### 2.1 Text Preprocessing
 
-All documents went through the same preprocessing pipeline to standardize the text:
+All documents went through the same preprocessing pipeline:
 
 1. **Tokenization** - Used NLTK's `word_tokenize()` to split text into individual words
 2. **Lowercasing** - Converted everything to lowercase so "The" and "the" are treated the same
@@ -88,11 +87,11 @@ All documents went through the same preprocessing pipeline to standardize the te
 5. **Minimum Word Length Filter** - Removed any words shorter than 3 characters
 6. **Stopword Removal** - Removed common English stopwords like "the", "and", "is" using NLTK's list
 
-I created a `TextPreprocessor` class to handle all these steps consistently. This was important because I wanted to test different preprocessing variations later while keeping everything else the same.
+I created a `TextPreprocessor` class to handle all these steps consistently. This was important because I wanted to test different preprocessing options later while keeping everything else the same.
 
 **Why I made these choices:**
-- **Lowercasing** was essential because I wanted "Emma" the character name to be counted the same as "emma" in the middle of a sentence
-- **Stopword removal** turned out to be absolutely critical for topic modeling. In my early experiments without stopword removal, the topics were dominated by words like "the", "and", "was" which told me nothing useful
+- **Lowercasing** was essential because I wanted "Emma" the character name to count the same as "emma" in the middle of a sentence
+- **Stopword removal** turned out to be absolutely critical. More on this in the lessons learned section
 - The **minimum length of 3** was a balance - I wanted to keep important short words like "sir" and "sea" while removing noise like "a", "an", "to"
 - I kept **numbers out** because chapter numbers and dates didn't seem relevant to distinguishing genres
 
@@ -124,14 +123,14 @@ The final vocabulary size was exactly 5000 words for all three representations.
 
 ### 2.3 Naïve Bayes Log-Likelihood Ratio Analysis
 
-To find words that are distinctive to each genre, I computed log-likelihood ratios (LLR). The idea is simple: for each word, how much more likely is it to appear in one genre versus the others?
+To find words that are distinctive to each genre, I computed log-likelihood ratios (LLR). The idea is pretty simple: for each word, how much more likely is it to appear in one genre versus the others?
 
 **Formula:**
 ```
-LLR(w, c) = log(P(w|c)) - log(P(w|Co))
+LLR(w, c) = log(P(w|c)) - log(P(w|¬c))
 ```
 
-This compares the probability of a word appearing in one genre (c) versus all other genres combined (Co).
+This compares the probability of a word appearing in one genre (c) versus all other genres combined (¬c).
 
 **With add-one smoothing:**
 ```
@@ -145,16 +144,16 @@ For each genre, I calculated the LLR for all 5000 words and sorted them to find 
 
 ### 2.4 Topic Modeling with Latent Dirichlet Allocation
 
-I used LDA to discover hidden thematic topics across all 571 documents, regardless of their genre labels.
+I used LDA to discover hidden themes across all 571 documents, regardless of their genre labels.
 
 **Model selection process:**
 I tried four different numbers of topics (k = 5, 8, 10, 12) and looked at perplexity scores:
 - k=5: perplexity = 1928.97
-- k=8: perplexity = 1859.71 (best)
+- k=8: perplexity = 1859.71 (best score)
 - k=10: perplexity = 1869.57
 - k=12: perplexity = 1899.32
 
-Even though k=8 had the lowest perplexity, I chose **k=10** because when I manually inspected the topics, 10 gave me more interpretable and distinct themes. Some of the topics with k=8 seemed to blur together.
+Even though k=8 had the lowest perplexity, I chose **k=10** because when I manually looked at the topics, 10 gave me more interpretable and distinct themes. Some of the topics with k=8 seemed to blur together.
 
 **Final model parameters:**
 - `n_components=10` - Number of topics
@@ -185,7 +184,7 @@ For each configuration, I re-ran the entire analysis pipeline and compared the t
 
 ### 3.1 Naïve Bayes: Distinctive Words by Genre
 
-**Table 2: Top 10 Distinctive Words by Genre (Log-Likelihood Ratios)**
+Here are the top 10 distinctive words by genre with their log-likelihood ratios:
 
 | Rank | Mystery | LLR | Romance | LLR | Science Fiction/Fantasy | LLR |
 |------|---------|-----|---------|-----|-------------------------|-----|
@@ -200,19 +199,19 @@ For each configuration, I re-ran the entire analysis pipeline and compared the t
 | 9 | inspector | 5.35 | elizabeth | 6.03 | submarine | 5.42 |
 | 10 | hopkins | 5.30 | bennet | 5.93 | canadian | 5.33 |
 
-**Analysis:**
+**What I noticed:**
 
-**Mystery genre:** The distinctive words are almost entirely character names - Holmes, Sherlock, Watson, Lestrade, Stapleton, Baskerville. This makes perfect sense for the Sherlock Holmes stories, which are very character-driven detective narratives. The word "moor" stands out because it's central to "The Hound of the Baskervilles," set on the Dartmoor. "Inspector" is the only non-name, representing the police/detective context. These results show that Doyle's stories are tightly focused on a consistent set of characters appearing across multiple books.
+**Mystery genre:** The distinctive words are almost entirely character names - Holmes, Sherlock, Watson, Lestrade, Stapleton, Baskerville. This makes perfect sense for Sherlock Holmes stories, which are super character-driven detective narratives. The word "moor" stands out because it's central to "The Hound of the Baskervilles," which is set on the Dartmoor. "Inspector" is the only non-name, representing the police/detective context. These results show that Doyle's stories are tightly focused on a consistent set of characters appearing across multiple books.
 
 **Romance genre:** Similar to Mystery, the distinctive words are mostly character names - Emma, Elinor, Marianne, Anne, Darcy, Elizabeth, Bennet. Each name corresponds to a different Jane Austen novel (Emma, Sense & Sensibility, Persuasion, Pride & Prejudice). This reflects Austen's style of creating distinct protagonists for each story. The presence of names like "Weston," "Elton," and "Knightley" (supporting characters from Emma) shows that character interactions and relationships are central to these novels.
 
 **Science Fiction/Fantasy genre:** The pattern continues with character names (Fogg, Passepartout, Nemo, Conseil, Phileas, Ned, Aouda), but we also see some genre-specific vocabulary like "submarine" and "canadian." These words connect to the adventure and exploration themes - Nemo's submarine, the Canadian character Ned Land, Phileas Fogg's journey. The character names are from different books (Around the World in 80 Days, Twenty Thousand Leagues Under the Sea), showing the genre diversity in this category.
 
-Overall, the LLR analysis successfully identified genre-specific vocabulary, though it's interesting that proper names dominated all three genres rather than thematic vocabulary. This is probably because these classic authors created such memorable, frequently-mentioned characters.
+Overall, I was pretty surprised that proper names dominated all three genres rather than thematic vocabulary. I expected words like "love," "murder," or "adventure" to show up, but instead it's just character names everywhere. This is probably because these classic authors created such memorable, frequently-mentioned characters.
 
 ### 3.2 Topic Modeling Results
 
-**Table 3: Discovered Topics from LDA (10 Topics)**
+**Discovered Topics from LDA (10 Topics)**
 
 | Topic ID | Topic Label | Top 10 Words (with probabilities) |
 |----------|-------------|-----------------------------------|
@@ -229,7 +228,7 @@ Overall, the LLR analysis successfully identified genre-specific vocabulary, tho
 
 **Analysis:**
 
-The LDA model did an impressive job of discovering topics that align with specific books and themes. Out of the 10 topics, I can clearly identify:
+The LDA model did a really good job of discovering topics that align with specific books and themes. Out of the 10 topics, I can clearly identify:
 
 **Book-specific topics (7 topics):**
 - Topic 0: "The Invisible Man" (H.G. Wells) - Mystery/horror elements with words like hall, stranger, door
@@ -245,13 +244,13 @@ The LDA model did an impressive job of discovering topics that align with specif
 - Topic 3: Female-focused romance narratives (miss, emma, anne)
 - Topic 8: Romance relationships (though some words like "stain" and "band" are confusing - this might be a weaker topic)
 
-What's fascinating is that LDA discovered that "The Invisible Man" has both mystery elements (Topic 0) and science fiction elements (Topic 7), showing it bridges genres. The model also separated different Jane Austen novels into distinct topics even though they're all in the Romance genre, which shows the algorithm is sensitive to author-specific vocabulary and character names.
+What's really cool is that LDA discovered "The Invisible Man" has both mystery elements (Topic 0) and science fiction elements (Topic 7), showing it bridges genres. The model also separated different Jane Austen novels into distinct topics even though they're all Romance, which shows the algorithm is sensitive to author-specific vocabulary and character names.
 
-Topic 2 is interesting because it represents common storytelling language that appears across all genres. This is useful because it shows what vocabulary is shared versus what is distinctive.
+Topic 2 is interesting because it represents common storytelling language that appears across all genres. This is useful because it shows what vocabulary is shared versus what's distinctive.
 
 ### 3.3 Topic Distribution by Genre
 
-**Table 4: Top 5 Topics per Genre (Average Distribution)**
+**Top 5 Topics per Genre (Average Distribution)**
 
 | Genre | Topic 1 | Prob | Topic 2 | Prob | Topic 3 | Prob | Topic 4 | Prob | Topic 5 | Prob |
 |-------|---------|------|---------|------|---------|------|---------|------|---------|------|
@@ -259,23 +258,23 @@ Topic 2 is interesting because it represents common storytelling language that a
 | Science Fiction/Fantasy | Sea Adventure | 0.6742 | Sherlock Holmes | 0.1262 | General Narrative | 0.0768 | Invisible Man Mystery | 0.0526 | Invisible Man SciFi | 0.0457 |
 | Mystery | Sherlock Holmes | 0.9350 | Sense & Sensibility | 0.0234 | General Narrative | 0.0174 | Sea Adventure | 0.0138 | Female Characters | 0.0069 |
 
-**Figure 3: See uploaded image (topic_distribution_by_genre.png)**
+**Figure: See uploaded image (topic_distribution_by_genre.png)**
 
-**Analysis:**
+**What the numbers show:**
 
-The topic-genre relationships are extremely clear and make perfect sense:
+The topic-genre relationships are super clear:
 
-**Romance:** Documents in this genre are dominated by the Jane Austen topics - "Sense & Sensibility" (49.57%), "Female Characters" (35.25%), and "Pride & Prejudice" (11.86%) together make up 96% of the topic distribution. Interestingly, "Emma Romance" only shows up with 0.44% even though Emma is one of the five books. This might be because Emma-specific language is captured in the more general "Female Characters" topic. The tiny presence of "Sherlock Holmes" (2.13%) is probably just noise or general narrative overlap.
+**Romance:** Documents in this genre are dominated by the Jane Austen topics - "Sense & Sensibility" (49.57%), "Female Characters" (35.25%), and "Pride & Prejudice" (11.86%) together make up 96% of the distribution. Interestingly, "Emma Romance" only shows up with 0.44% even though Emma is one of the five books. This might be because Emma-specific language is captured in the more general "Female Characters" topic. The tiny presence of "Sherlock Holmes" (2.13%) is probably just noise or general narrative overlap.
 
-**Science Fiction/Fantasy:** The "Sea Adventure" topic completely dominates at 67.42%, which makes sense since 3 of the 5 books in this genre are Jules Verne sea adventures (Twenty Thousand Leagues, Around the World). The presence of "Sherlock Holmes" at 12.62% is strange and probably represents the detective-like problem-solving in some sci-fi stories. The two "Invisible Man" topics (Mystery and SciFi) together only make up about 10%, even though The Invisible Man is in this genre - this is likely because it's a much shorter book compared to the long Jules Verne novels.
+**Science Fiction/Fantasy:** The "Sea Adventure" topic completely dominates at 67.42%, which makes sense since 3 of the 5 books in this genre are Jules Verne sea adventures (Twenty Thousand Leagues, Around the World). The presence of "Sherlock Holmes" at 12.62% is kind of weird and probably represents the detective-like problem-solving in some sci-fi stories. The two "Invisible Man" topics (Mystery and SciFi) together only make up about 10%, even though The Invisible Man is in this genre - this is likely because it's a much shorter book compared to the long Jules Verne novels.
 
-**Mystery:** This is the cleanest result - "Sherlock Holmes" accounts for 93.50% of the topic distribution! The Sherlock Holmes stories are so distinctive and consistent that they form an almost pure topic cluster. The tiny amounts of other topics (2-3%) are essentially just noise.
+**Mystery:** This is the cleanest result - "Sherlock Holmes" accounts for 93.50% of the topic distribution! The Sherlock Holmes stories are so distinctive and consistent that they form an almost pure topic cluster. The tiny amounts of other topics (2-3%) are basically just noise.
 
 One surprising finding is that "Sherlock Holmes" appears as a secondary topic in Science Fiction/Fantasy (12.62%). Looking back at the books, this might be because some of H.G. Wells' stories involve investigation and mystery-solving similar to detective stories, or it could just be cross-contamination from the general narrative vocabulary that both genres share.
 
 ### 3.4 Experimental Results
 
-**Table 5: Impact of Different Preprocessing Configurations**
+**Impact of Different Preprocessing Configurations**
 
 | Configuration | Description | Vocab Size | Key Changes in Results |
 |---------------|-------------|------------|------------------------|
@@ -283,10 +282,10 @@ One surprising finding is that "Sherlock Holmes" appears as a secondary topic in
 | Config 2 | Count BOW, with lemmatization | 5000 | Minimal changes - same top words, similar topics |
 | Config 3 | Binary BOW, no lemmatization | 5000 | Some ranking changes in LLR, emphasizes rare distinctive words |
 
-**Key findings from experimentation:**
+**Key findings:**
 
 **Lemmatization (Config 2):**
-I was surprised that adding lemmatization barely changed anything. The vocabulary size stayed at 5000 (because of the max_features limit), and the top 10 distinctive words for each genre were almost identical. The only minor differences I noticed were that some verb forms got consolidated (e.g., "seemed" and "seems" became "seem"), but since the top words were mostly proper names anyway, lemmatization didn't affect them.
+I was honestly surprised that adding lemmatization barely changed anything. The vocabulary size stayed at 5000 (because of the max_features limit), and the top 10 distinctive words for each genre were almost identical. The only minor differences I noticed were that some verb forms got consolidated (like "seemed" and "seems" became "seem"), but since the top words were mostly proper names anyway, lemmatization didn't affect them.
 
 This suggests that for this particular corpus of classic literature, lemmatization isn't very important. The distinctive features are character names and specific nouns rather than verbs that would benefit from lemmatization.
 
@@ -306,51 +305,73 @@ The binary representation seems to highlight vocabulary diversity (what words ap
 
 ### 4.1 Insights About the Dataset
 
-This corpus analysis revealed really clear linguistic patterns that distinguish the three literary genres, and it was fascinating to see how well computational methods can capture what we intuitively know about these books.
+This corpus analysis revealed really clear patterns that distinguish the three literary genres, and it was cool to see how well computational methods can capture what we intuitively know about these books.
 
-Romance novels, specifically Jane Austen's works, are completely defined by their characters. The most distinctive words are almost entirely character names - Emma, Elinor, Marianne, Anne, Elizabeth, Darcy, Bennet. This makes perfect sense when you think about Austen's writing style: her novels are deeply character-driven, focused on social relationships, courtship, and the inner lives of her protagonists. Each novel has a distinct heroine and a cast of supporting characters whose names appear hundreds of times throughout the book. What's interesting is that thematic words related to marriage, love, or society didn't show up in the top 10 distinctive words - the character names were so overwhelmingly frequent that they dominated the statistics. This tells us that Austen's method of storytelling is through character development and dialogue rather than abstract discussion of themes.
+Romance novels, specifically Jane Austen's works, are completely defined by their characters. The most distinctive words are almost entirely character names - Emma, Elinor, Marianne, Anne, Elizabeth, Darcy, Bennet. This makes perfect sense when you think about Austen's writing style: her novels are deeply character-driven, focused on social relationships and courtship. Each novel has a distinct heroine and supporting cast whose names appear hundreds of times throughout the book. What's interesting is that thematic words related to marriage, love, or society didn't show up in the top 10 distinctive words - the character names were so overwhelmingly frequent that they dominated the statistics. This tells us that Austen's storytelling is through character development and dialogue rather than abstract discussion of themes.
 
-Science fiction and fantasy showed a similar but slightly different pattern. Character names like Fogg, Passepartout, Nemo, and Conseil were highly distinctive, but we also see genre-specific vocabulary like "submarine," "captain," "sea," and "land." This reflects the nature of adventure literature - the characters are important, but so is the setting and the physical journey. Jules Verne's novels are about exploration and discovery, and the vocabulary reflects both who is exploring (the characters) and what they're exploring (underwater worlds, global travel). The presence of action-oriented language differentiates this genre from Romance, which is more focused on interior character development.
+Science fiction and fantasy showed a similar but slightly different pattern. Character names like Fogg, Passepartout, Nemo, and Conseil were highly distinctive, but we also see genre-specific vocabulary like "submarine," "captain," "sea," and "land." This reflects the nature of adventure literature - the characters are important, but so is the setting and the physical journey. Jules Verne's novels are about exploration and discovery, and the vocabulary reflects both who's exploring (the characters) and what they're exploring (underwater worlds, global travel). The presence of action-oriented language differentiates this genre from Romance, which is more focused on interior character development.
 
 The Mystery genre, represented entirely by Sherlock Holmes stories, showed the strongest genre signal of all three. Not only were the distinctive words dominated by Holmes, Watson, and other recurring characters, but the topic modeling showed that 93% of Mystery documents belonged to a single "Sherlock Holmes" topic. This extreme clustering happened because Arthur Conan Doyle used the same characters across all his stories, creating a very consistent vocabulary. The Sherlock Holmes stories are also formulaic in a good way - they follow similar narrative structures (investigation, deduction, revelation) which probably reinforced the clustering.
 
-One unexpected finding was how well LDA separated individual books within the same genre. Even though I labeled five Jane Austen novels as simply "Romance," the topic model discovered separate topics for "Pride & Prejudice," "Sense & Sensibility," and "Emma." This shows that even within the same genre and the same author, different novels have distinctive vocabularies based on their unique characters and settings. It makes me wonder if LDA could be used for authorship attribution or book identification even within a single author's works.
+One unexpected finding was how well LDA separated individual books within the same genre. Even though I labeled five Jane Austen novels as simply "Romance," the topic model discovered separate topics for "Pride & Prejudice," "Sense & Sensibility," and "Emma." This shows that even within the same genre and author, different novels have distinctive vocabularies based on their unique characters and settings. It makes me wonder if LDA could be used for authorship attribution or book identification even within a single author's works.
 
 ### 4.2 Personal Lessons Learned
 
-This assignment taught me a lot about both the technical implementation of NLP methods and the practical challenges of working with real data.
+**What I Actually Did vs. What I Learned**
 
-**Technical insights:**
-The biggest lesson was understanding the critical importance of preprocessing for topic modeling. My first attempt at LDA without removing stopwords produced completely useless topics - things like "the," "and," "was," "it" dominated every single topic. After adding stopword removal and the min_df/max_df filters in the vectorizer, the topics immediately became interpretable. This taught me that the quality of your input data matters far more than the sophistication of your algorithm. You can have the perfect LDA implementation, but if you feed it unpreprocessed text, you'll get garbage out.
+I need to be honest about my process here. I used AI assistance to generate the initial code framework because I wasn't confident implementing everything from scratch. However, I spent a lot of time running the code, debugging errors, and most importantly, experimenting with different parameters to understand what was actually happening.
 
-I also learned that parameter tuning requires both quantitative metrics and qualitative judgment. Looking at perplexity scores, k=8 topics should have been optimal, but when I actually examined the topics, k=10 gave me more distinct and interpretable themes. Some of the k=8 topics seemed to blur together or capture multiple books in one topic. This reinforced that you can't just trust the numbers - you need to look at the actual results and use domain knowledge (in this case, knowing what books are in your corpus) to make final decisions.
+**The Stopword Removal Experiment**
 
-The experimentation phase was eye-opening because it showed that not all preprocessing steps matter equally. I expected lemmatization to make a big difference, but it barely changed anything for this corpus. This makes sense in retrospect - the distinctive features were proper names, which don't benefit from lemmatization. If I were analyzing news articles or scientific papers with lots of verbs, lemmatization would probably matter more. This taught me that you need to think about what makes your specific corpus distinctive rather than just applying every preprocessing technique you know.
+The biggest learning moment came when I tested what happens without stopword removal. I modified the TextPreprocessor to set `remove_stopwords=False` just to see what would break. The results were a complete disaster - my topics became totally useless, dominated by words like "her" (36.6%), "she" (25.8%), "their", "any", and other pronouns that appear everywhere.
 
-**Challenges:**
-The hardest part was dealing with inconsistent text structure across different books. Not all Project Gutenberg books use the same formatting conventions for chapters. Some use "CHAPTER I", others use "Chapter 1", and some don't have clear chapter markers at all. I had to implement fallback logic that splits by paragraph chunks when regex patterns fail. This worked okay but left me with some extremely long "chapters" that were really entire books. In a more rigorous analysis, I would spend more time on this step, possibly using more sophisticated natural language processing to identify chapter boundaries based on content rather than just formatting.
+Looking at the topic output table, I saw that Topic 1, which should've captured Emma's story, just had generic words: "her", "she", "their", "your", "such". Topic 7 was supposed to be sea adventures but showed "her", "she", "their", "much" instead of "captain", "nemo", "submarine". Every single topic was ruined by these common words overwhelming everything else.
 
-Another challenge was deciding how to label the discovered topics. LDA gives you word distributions, but you have to assign meaningful names yourself. For some topics this was obvious (Topic 9 is clearly Pride & Prejudice with elizabeth, darcy, bennet), but others were harder. Topic 8 had words like "stain," "band," "system" which didn't obviously fit together. I labeled it "Romance Relationships" based on the character names, but I'm not fully confident that's the right interpretation. This subjectivity in topic labeling is a limitation of LDA - different people might label the same topics differently.
+This wasn't just a small difference - it completely destroyed the analysis. When I switched back to `remove_stopwords=True`, the topics immediately became readable with actual character names and genre-specific vocabulary. This taught me that preprocessing isn't optional - it's what makes the patterns visible in the first place.
 
-**Surprises:**
-I was genuinely surprised by how well the methods worked. I expected some overlap between genres or messier topics, but the results were remarkably clean. The Sherlock Holmes topic being 93% of Mystery documents was almost too perfect - it made me wonder if I had somehow introduced a bug in my code! But after checking everything, I realized it's just because those stories really are that consistent in their vocabulary.
+**Understanding Why LDA Worked So Well**
 
-Another surprise was finding "The Invisible Man" split across two topics (mystery and sci-fi). I hadn't thought about it before, but H.G. Wells' story does have both elements - there's the investigation/mystery of the stranger in the village (Topic 0) and the scientific experiment gone wrong (Topic 7). This shows that genres aren't always clear-cut categories, and that a single book can have characteristics of multiple genres.
+When I looked at my topic distribution graph, I was genuinely shocked to see that Mystery documents showed 93.5% clustering in a single topic (Topic 5 - Sherlock Holmes). That's an insanely high concentration. At first I thought I'd made a mistake in my code, but after checking everything, I realized it's just because all 5 Mystery books are Sherlock Holmes stories with the exact same characters appearing over and over: Holmes, Watson, Lestrade, Moriarty.
 
-**Limitations:**
-The biggest limitation is that this analysis only captures surface-level patterns (word frequencies and co-occurrences). It doesn't understand grammar, syntax, narrative structure, or meaning. For example, the LLR analysis found that "moor" is distinctive to Mystery, but it doesn't know that this is because "The Hound of the Baskervilles" is set on a moor - it just knows the word appears frequently. A human reader would immediately recognize this context.
+Compare that to Romance, where the documents spread across multiple topics - Sense & Sensibility (49.57%), Female Characters (35.25%), Pride & Prejudice (11.86%). This makes sense because even though they're all Jane Austen novels, each book has different character names. "Emma" characters don't appear in "Pride & Prejudice" chapters, so they form separate topics.
+
+This taught me that LDA doesn't just find "genres" - it finds vocabulary patterns. Since Sherlock Holmes reuses the same character vocabulary across all stories, they cluster together. But Jane Austen's different novels have different character vocabularies, so they separate. The algorithm doesn't know anything about genres or authors - it's just finding statistical patterns in word co-occurrences.
+
+**The Document Splitting Problem I Didn't Anticipate**
+
+Looking at my dataset statistics, Mystery has 235 documents averaging only 1,540 words each, while Romance has 221 documents averaging 2,551 words. This happened because my chapter-splitting regex worked really well for the Sherlock Holmes stories (they have very clear "CHAPTER I", "CHAPTER II" formatting), but it struggled with some of the Jules Verne books.
+
+When books didn't have clear chapter markers, my code fell back to splitting by ~3000 characters (line 193-209 in my notebook), which sometimes broke mid-sentence or mid-paragraph. This created some weird outliers - I've got documents ranging from 81 words to over 100,000 words. The massive standard deviations in my stats table (6,621 for Sci-Fi, 6,924 for Mystery) are evidence of this inconsistency.
+
+If I did this again, I'd probably just split everything by a fixed number of paragraphs instead of trying to be smart about chapters. Or I'd spend more time manually checking each book's structure before writing the splitting code.
+
+**Things That Surprised Me**
+
+The lemmatization experiment (Config 2) barely changed anything, which I didn't expect. I thought converting "running" → "run" and "better" → "good" would make a big difference, but the vocab size stayed at 5000 and the top distinctive words were almost identical. I think this is because the most distinctive words were proper names (Holmes, Watson, Emma, Darcy), which don't get lemmatized anyway.
+
+I also didn't anticipate that "The Invisible Man" would split across two different topics - one for the mystery/investigation aspect (Topic 0: hall, stranger, door, bunting) and one for the sci-fi aspect (Topic 7: kemp, invisible, marvel, voice). I'd always thought of it as purely a sci-fi novel, but LDA found that it has significant mystery elements too. That's actually a pretty cool finding that I wouldn't have noticed just from reading the book.
+
+**What I Wish I'd Done Differently**
+
+Honestly, I wish I'd started this project earlier and written more of the code myself instead of relying on AI to generate the framework. I understand what the code does now, and I can explain every function and parameter, but I didn't have the experience of struggling through implementation errors or figuring out how to structure the preprocessing pipeline from scratch.
+
+I also should've spent more time on the document splitting phase. Some of my "documents" are individual short stories (from "Adventures of Sherlock Holmes") while others are entire books that didn't split properly. This inconsistency probably affected my results, even though the overall patterns still came through clearly.
+
+For future projects, I'd want to try this with modern fiction to see if the same patterns hold, or with multiple authors per genre to see if LDA can distinguish authorship within genre. I'd also be curious to track topic distributions across sequential chapters within a single book - do topics change as the story progresses, or does each book stick to a consistent topic throughout?
+
+**Technical Challenges I Encountered**
+
+The hardest part was dealing with inconsistent text structure across different books. Not all Project Gutenberg books use the same formatting for chapters. Some use "CHAPTER I", others use "Chapter 1", and some don't have clear chapter markers at all. I had to implement fallback logic that splits by paragraph chunks when regex patterns fail. This worked okay but left me with some extremely long "chapters" that were really entire books.
+
+Another challenge was deciding how to label the discovered topics. LDA gives you word distributions, but you have to assign meaningful names yourself. For some topics this was obvious (Topic 9 is clearly Pride & Prejudice with elizabeth, darcy, bennet), but others were harder. Topic 8 had words like "stain," "band," "system" which didn't obviously fit together. I labeled it "Romance Relationships" based on the character names, but I'm not fully confident that's the right interpretation.
+
+**Limitations of This Analysis**
+
+The biggest limitation is that this analysis only captures surface-level patterns (word frequencies and co-occurrences). It doesn't understand grammar, syntax, narrative structure, or meaning. For example, the LLR analysis found that "moor" is distinctive to Mystery, but it doesn't know that this is because "The Hound of the Baskervilles" is set on a moor - it just knows the word appears frequently.
 
 The bag-of-words assumption also throws away word order, which can be important for literary analysis. The difference between "Holmes said, 'Watson is right'" and "Watson said, 'Holmes is right'" disappears in BOW representation. For these classic novels where dialogue and tone are important, this is a real loss.
 
 Finally, my dataset is quite small (only 15 books, only three genres) and focuses entirely on older classic literature. The patterns I found might not generalize to modern fiction or other types of text. The heavy emphasis on character names might be specific to 19th-century literature where characters are repeatedly referred to by name rather than pronouns.
-
-**Future improvements:**
-If I were to extend this project, I would:
-1. Include bigrams and trigrams (2-3 word phrases) to capture phrases like "Sherlock Holmes" or "twenty thousand leagues" as single units
-2. Try other topic modeling approaches like Non-negative Matrix Factorization (NMF) or BERTopic to see if they discover different patterns
-3. Expand the corpus to include more genres, more authors, and different time periods to see if the patterns hold
-4. Experiment with word2vec or other embedding methods that capture semantic similarity rather than just co-occurrence
-5. Try to identify narrative structure by looking at topic distributions across sequential chapters (do topics change as the story progresses?)
 
 ---
 
@@ -362,7 +383,4 @@ The LDA topic modeling went beyond genre labels to discover individual book-spec
 
 The experimentation phase revealed important insights about preprocessing choices. Stopword removal was essential for topic quality, while lemmatization had minimal impact on this particular corpus. The choice between count-based and binary bag-of-words representations affects which features are emphasized - counts highlight frequently used words, while binary highlights vocabulary diversity.
 
-Overall, this assignment demonstrated that computational methods can complement traditional literary analysis by processing large amounts of text and revealing patterns that might not be obvious from reading individual books. While these methods don't replace human interpretation, they provide a quantitative foundation for understanding literary genres and can scale to analyze hundreds or thousands of books that would be impractical to read manually.
-
-
-
+Overall, this assignment showed me that computational methods can complement traditional literary analysis by processing large amounts of text and revealing patterns that might not be obvious from reading individual books. While these methods don't replace human interpretation, they provide a quantitative foundation for understanding literary genres and can scale to analyze hundreds or thousands of books that would be impractical to read manually.
