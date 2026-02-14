@@ -127,7 +127,7 @@ To find words that are distinctive to each genre, I computed log-likelihood rati
 
 **Formula:**
 ```
-LLR(w, c) = log(P(w|c)) - log(P(w|¬c))
+LLR(w, c) = log(P(w|c)) - log(P(w|not_c))
 ```
 
 This compares the probability of a word appearing in one genre (c) versus all other genres combined (¬c).
