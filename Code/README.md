@@ -156,20 +156,6 @@ I stuck with Configuration 1 for my final analysis.
 
 ---
 
-## What I Actually Learned
-
-**Stopword removal is critical:** This can't be emphasized enough. In an experiment I ran (not shown in this notebook output, but I tested it), when I set `remove_stopwords=False`, the topics became completely useless - dominated by "her", "she", "their", "the", etc. With stopword removal, everything became immediately interpretable. This single step made the biggest difference in quality.
-
-**Vocabulary filtering matters:** The min_df and max_df parameters are really important. They filter out noise (rare words and typos) and overly common words (missed stopwords). Without these, the vocabulary was cluttered.
-
-**Metrics don't tell the whole story:** K=8 had better perplexity than k=10, but k=10 gave more interpretable topics when I actually looked at them. Always check the actual output, don't just trust the numbers.
-
-**Character names dominate classic literature:** This was surprising to me. I expected more thematic vocabulary, but it turns out character names are the most distinctive feature of these books. Makes sense in retrospect since classic authors created memorable characters who get mentioned constantly.
-
-**LDA is smarter than I thought:** It not only separated genres but also separated individual books within the same genre and author. Pretty cool.
-
----
-
 ## Key Decisions Summary
 
 - **Stopword removal:** Absolutely essential. Without it, everything breaks.
